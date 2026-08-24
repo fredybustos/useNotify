@@ -28,7 +28,7 @@ export type NotifyInitialProps = {
 
 export interface NotificationProps extends OnNotify {
   open: boolean
-  setOpen: (arg: boolean) => void
+  setOpen: (id: number, value: boolean) => void
   container: HTMLElement
 }
 
@@ -36,7 +36,7 @@ export type UseToastProps = {
   options?: Options
   id: number
   open: boolean
-  setOpen: (arg: boolean) => void
+  setOpen: (id: number, value: boolean) => void
   container: HTMLElement
 }
 export type NotifyProps = Omit<OnNotify, 'id'>

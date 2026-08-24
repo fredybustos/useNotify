@@ -19,12 +19,11 @@ const notify = ({ type, message, options }: NotifyProps) => {
   }
   const duration = options?.duration ? options?.duration : DEFAULT_DURATION
 
-  ReactDOM.createRoot(container).render(
-    <Notifications openNotify notification={notification} container={container} />
-  )
+  const root = ReactDOM.createRoot(container)
+  root.render(<Notifications openNotify notification={notification} container={container} />)
 
   setTimeout(() => {
-    notifyId -= 1
+    root.unmount()
     container.remove()
   }, duration * 1.2)
 }
