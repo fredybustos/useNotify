@@ -4,7 +4,7 @@ import ReactDOM from 'react-dom/client'
 import { NotifyProps, Options, NotifyInitialProps } from '../../types'
 import Notifications from '../notifications'
 import { createContainer } from '../utils'
-import { DEAFAULT_DURATION } from '../utils/contants'
+import { DEFAULT_DURATION } from '../utils/constants'
 
 let notifyId = 0
 
@@ -17,7 +17,7 @@ const notify = ({ type, message, options }: NotifyProps) => {
     id: notifyId,
     options,
   }
-  const duration = options?.duration ? options?.duration : DEAFAULT_DURATION
+  const duration = options?.duration ? options?.duration : DEFAULT_DURATION
 
   ReactDOM.createRoot(container).render(
     <Notifications openNotify notification={notification} container={container} />
