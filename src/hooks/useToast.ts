@@ -2,7 +2,7 @@ import { CSSProperties, useEffect, useState } from 'react'
 
 import { Position, UseToastProps } from '../types'
 import { POSITION_STYLES, INITIAL_STYLES } from '../styles/utils'
-import { MARGIN, ANIMATION_TIMER, DEAFAULT_DURATION } from '../components/utils/contants'
+import { MARGIN, ANIMATION_TIMER, DEFAULT_DURATION } from '../components/utils/constants'
 
 export default function useToast({ setOpen, options, container, id, open }: UseToastProps) {
   const [animatedStyles, setAnimatedStyles] = useState<CSSProperties>({
@@ -10,7 +10,7 @@ export default function useToast({ setOpen, options, container, id, open }: UseT
     [options?.position as string]: MARGIN * -1,
   })
 
-  const duration = options?.duration ? options?.duration : DEAFAULT_DURATION
+  const duration = options?.duration ? options?.duration : DEFAULT_DURATION
   const position = (options?.position as Position) || 'top'
 
   useEffect(() => {

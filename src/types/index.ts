@@ -15,7 +15,7 @@ export type Options = {
   bgcolor?: string
   color?: string
   rounded?: string
-  position?: Position | 'topRight'
+  position?: Position
   onClose?: (event?: React.MouseEvent<SVGSVGElement>) => void
   component?: (arg: NotifyProps) => React.ReactNode
 }

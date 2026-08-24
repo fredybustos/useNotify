@@ -25,7 +25,7 @@ Install from the command line:
 or
 
 ```
-  npx i @fredybustos/usenotify
+  npm i @fredybustos/usenotify
 ```
 
 ## Usage
