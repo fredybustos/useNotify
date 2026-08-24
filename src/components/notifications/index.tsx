@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { Fragment, useCallback, useEffect, useState } from 'react'
 
 import { NotifyInitialProps, Options, Position } from '../../types'
 import Notification from '../notification'
@@ -14,14 +14,18 @@ const defaultNotify = {
 }
 
 export default function Notifications({ notification, container, openNotify }: NotifyInitialProps) {
-  const [open, setOpen] = useState(false)
+  const [openIds, setOpenIds] = useState<Record<number, boolean>>({})
   const [notifications, setNotifications] = useState<typeof defaultNotify>(defaultNotify)
 
   useEffect(() => {
-    if (openNotify) {
-      setOpen(openNotify)
+    if (openNotify && notification) {
+      setOpenIds(prevState => ({ ...prevState, [notification.id]: true }))
     }
-  }, [openNotify])
+  }, [openNotify, notification])
+
+  const setOpen = useCallback((id: number, value: boolean) => {
+    setOpenIds(prevState => ({ ...prevState, [id]: value }))
+  }, [])
 
   useEffect(() => {
     if (notification) {
@@ -53,7 +57,7 @@ export default function Notifications({ notification, container, openNotify }: N
               <Notification
                 key={id}
                 id={id}
-                open={open}
+                open={!!openIds[id]}
                 type={type}
                 options={options}
                 message={message}

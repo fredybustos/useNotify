@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useState } from 'react'
+import { CSSProperties, useCallback, useEffect, useState } from 'react'
 
 import { Position, UseToastProps } from '../types'
 import { POSITION_STYLES, INITIAL_STYLES } from '../styles/utils'
@@ -25,6 +25,28 @@ export default function useToast({ setOpen, options, container, id, open }: UseT
     }
   }, [])
 
+  const handleClose = useCallback(() => {
+    setOpen(id, false)
+    const childRects = container?.children[0]?.getBoundingClientRect()
+    const styles = INITIAL_STYLES[position](id, childRects)
+    setAnimatedStyles({
+      opacity: 0,
+      ...styles,
+    })
+  }, [setOpen, container, position, id])
+
+  const closeNotify = useCallback(
+    (event?: React.MouseEvent<SVGSVGElement>) => {
+      if (options?.onClose) {
+        options.onClose(event)
+        handleClose()
+        return
+      }
+      handleClose()
+    },
+    [options, handleClose]
+  )
+
   useEffect(() => {
     if (open) {
       const timer = setTimeout(() => {
@@ -34,26 +56,7 @@ export default function useToast({ setOpen, options, container, id, open }: UseT
         clearTimeout(timer)
       }
     }
-  }, [open])
-
-  const closeNotify = (event?: React.MouseEvent<SVGSVGElement>) => {
-    if (options?.onClose) {
-      options.onClose(event)
-      handleClose()
-      return
-    }
-    handleClose()
-  }
-
-  const handleClose = () => {
-    setOpen(false)
-    const childRects = container?.children[0]?.getBoundingClientRect()
-    const styles = INITIAL_STYLES[position](id, childRects)
-    setAnimatedStyles({
-      opacity: 0,
-      ...styles,
-    })
-  }
+  }, [open, closeNotify, duration])
 
   return { animatedStyles, closeNotify }
 }
